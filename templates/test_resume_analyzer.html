@@ -1,0 +1,106 @@
+<!-- TEST PAGE FOR RESUME ANALYZER -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Resume Analyzer Test</title>
+    <link rel="stylesheet" href="/static/css/resume_analyzer.css">
+</head>
+
+<body>
+    <button onclick="testOpen()"
+        style="position: fixed; top: 10px; right: 10px; z-index: 99999; padding: 20px; background: red; color: white; font-size: 20px;">
+        TEST OPEN
+    </button>
+
+    <!-- Resume Analyzer Interface -->
+    <div id="resumeAnalyzerContainer" class="resume-analyzer-container">
+        <!-- Upload Screen -->
+        <div id="uploadScreen" class="upload-screen">
+            <div class="upload-header">
+                <h1>📊 Resume Analyzer</h1>
+                <p>Get AI-powered insights and personalized improvement suggestions</p>
+            </div>
+
+            <div class="upload-form">
+                <div class="form-group">
+                    <label class="form-label">Target Role</label>
+                    <input type="text" id="analyzerRoleInput" class="role-input"
+                        placeholder="e.g., ML Engineer, Product Manager, DevOps Engineer...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Upload Resume</label>
+                    <input type="file" id="analyzerResumeInput" accept=".pdf,.doc,.docx" style="display: none;">
+                    <div id="resumeDropZone" class="resume-drop-zone">
+                        <div class="drop-icon">📄</div>
+                        <div id="dropText" class="drop-text">Upload Resume</div>
+                        <div class="drop-subtext">Drag & drop or click • PDF or DOCX, max 5MB</div>
+                    </div>
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Resume</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen">
+            <button id="backToUpload" class="back-btn">← New Analysis</button>
+
+            <div class="results-header">
+                <h1>Analysis Results</h1>
+                <span class="role-badge" id="analyzedRole">Software Engineer</span>
+            </div>
+
+            <div class="overall-score-card">
+                <div class="score-circle">
+                    <div class="score-value" id="overallScore">0</div>
+                </div>
+                <div class="score-label">Overall Score (out of 100)</div>
+            </div>
+
+            <div class="section-ratings-card">
+                <h2 class="card-title">📋 Section Ratings</h2>
+                <div id="sectionRatings"></div>
+            </div>
+
+            <div class="suggestions-grid">
+                <div class="suggestion-card add">
+                    <h3 class="suggestion-title">✅ What to Add</h3>
+                    <ul class="suggestion-list" id="addList"></ul>
+                </div>
+
+                <div class="suggestion-card remove">
+                    <h3 class="suggestion-title">❌ What to Remove</h3>
+                    <ul class="suggestion-list" id="removeList"></ul>
+                </div>
+
+                <div class="suggestion-card improve">
+                    <h3 class="suggestion-title">💡 How to Improve</h3>
+                    <ul class="suggestion-list" id="improveList"></ul>
+                </div>
+            </div>
+
+            <div class="roadmap-card">
+                <h2 class="card-title">📚 Skill Development Roadmap</h2>
+                <div class="roadmap-timeline" id="roadmapTimeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/resume_analyzer.js"></script>
+    <script>
+        function testOpen() {
+            console.log('Test button clicked');
+            console.log('ResumeAnalyzer exists:', typeof ResumeAnalyzer !== 'undefined');
+            if (typeof ResumeAnalyzer !== 'undefined') {
+                console.log('Calling ResumeAnalyzer.open()');
+                ResumeAnalyzer.open();
+            } else {
+                alert('ResumeAnalyzer not found!');
+            }
+        }
+    </script>
+</body>
+
+</html>
