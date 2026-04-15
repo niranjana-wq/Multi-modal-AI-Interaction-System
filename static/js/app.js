@@ -250,6 +250,18 @@ function switchMode(mode) {
         item.classList.toggle('active', item.dataset.mode === mode);
     });
 
+    // Ensure dedicated screens are closed when switching views
+    if (window.InterviewSystem && window.InterviewSystem.elements && window.InterviewSystem.elements.container) {
+        window.InterviewSystem.elements.container.classList.remove('active');
+    }
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.elements && window.ResumeAnalyzer.elements.container) {
+        window.ResumeAnalyzer.elements.container.classList.remove('active');
+    }
+    const codeLabContainer = document.getElementById('codeLabContainer');
+    if (codeLabContainer) {
+        codeLabContainer.classList.remove('active');
+    }
+
     if (mode === 'home') {
         homeView.classList.add('active');
         chatView.classList.remove('active');

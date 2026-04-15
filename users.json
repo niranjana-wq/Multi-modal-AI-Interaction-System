@@ -1,6 +1,10 @@
 {
-    "test2": {
-        "password": "635772e64f62bc07612beaced11c3166207095e1cabfc2e9e8089fad0f5a1d38",
-        "tasks": []
-    }
+  "test2": {
+    "password": "123456",
+    "tasks": []
+  },
+  "test3": {
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "created_at": "2026-04-12T11:49:56.142743"
+  }
 }

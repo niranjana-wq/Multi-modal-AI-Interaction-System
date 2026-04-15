@@ -298,7 +298,7 @@ def start_interview():
         
         # Check resume compatibility if resume was uploaded
         if resume_text:
-            import resume_checker
+            import resume_analyzer
             is_compatible, message, suggestions = resume_checker.check_resume_compatibility(role, resume_text)
             
             if not is_compatible:

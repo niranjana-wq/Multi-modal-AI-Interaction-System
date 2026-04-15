@@ -167,7 +167,7 @@ const ResumeAnalyzer = {
         this.displaySuggestions(analysis.suggestions || {});
 
         // Display roadmap
-        this.displayRoadmap(analysis.skill_roadmap || {});
+        this.displayRoadmap(analysis.detailed_roadmap || analysis.skill_roadmap || []);
     },
 
     // Display overall score
@@ -253,26 +253,45 @@ const ResumeAnalyzer = {
     displayRoadmap(roadmap) {
         const container = document.getElementById('roadmapTimeline');
         container.innerHTML = '';
+        
+        // Handle array or fallback object
+        let roadmapData = Array.isArray(roadmap) ? roadmap : Object.values(roadmap);
 
-        const periods = [
-            { key: 'month_1_2', label: 'Month 1-2' },
-            { key: 'month_3_4', label: 'Month 3-4' },
-            { key: 'month_5_6', label: 'Month 5-6' }
-        ];
-
-        periods.forEach(period => {
-            const data = roadmap[period.key];
-            if (data) {
-                const item = document.createElement('div');
-                item.className = 'roadmap-item';
-                item.innerHTML = `
-                    <div class="roadmap-period">${period.label}</div>
-                    <div class="roadmap-focus">${data.focus || 'Focus area'}</div>
-                    <div class="roadmap-skills"><strong>Skills:</strong> ${(data.skills || []).join(', ')}</div>
-                    <div class="roadmap-resources"><strong>Resources:</strong> ${(data.resources || []).join(', ')}</div>
-                `;
-                container.appendChild(item);
+        roadmapData.forEach(monthData => {
+            if (!monthData || typeof monthData !== 'object') return;
+            const monthCard = document.createElement('div');
+            // preserve existing styling classes while adding structure
+            monthCard.className = 'roadmap-item roadmap-month-card';
+            
+            let weeksHTML = '';
+            if (monthData.weeks && Array.isArray(monthData.weeks)) {
+                monthData.weeks.forEach(week => {
+                    let daysHTML = '';
+                    if (week.daily_schedule && typeof week.daily_schedule === 'object') {
+                        for (const [day, tasks] of Object.entries(week.daily_schedule)) {
+                            let tasksHTML = Array.isArray(tasks) ? tasks.map(t => `<li>${t}</li>`).join('') : `<li>${tasks}</li>`;
+                            daysHTML += `<div class="roadmap-day"><strong style="color:var(--primary); margin-bottom:4px; display:block;">${day.replace('_', ' ')}:</strong> <ul style="margin:0; padding-left:20px; color:var(--text-secondary);">${tasksHTML}</ul></div>`;
+                        }
+                    }
+                    weeksHTML += `
+                        <div class="roadmap-week" style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:16px; margin-top:12px;">
+                            <h4 class="week-title" style="margin:0 0 12px 0; color:var(--text); font-size:1.05rem;">${week.week || 'Week'}</h4>
+                            <div class="roadmap-days" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">${daysHTML}</div>
+                        </div>
+                    `;
+                });
             }
+
+            monthCard.innerHTML = `
+                <div class="roadmap-period">${monthData.month || monthData.focus || 'Development Phase'}</div>
+                <div class="roadmap-focus">${monthData.overview || monthData.focus || 'Follow the detailed weekly schedule below to achieve these goals'}</div>
+                <div class="roadmap-skills" style="display:${monthData.skills ? 'block' : 'none'};"><strong>Skills:</strong> ${(monthData.skills || []).join(', ')}</div>
+                <div class="roadmap-resources" style="display:${monthData.resources ? 'block' : 'none'};"><strong>Resources:</strong> ${(monthData.resources || []).join(', ')}</div>
+                <div class="roadmap-weeks" style="display:flex; flex-direction:column; gap:16px;">
+                    ${weeksHTML}
+                </div>
+            `;
+            container.appendChild(monthCard);
         });
     },
 

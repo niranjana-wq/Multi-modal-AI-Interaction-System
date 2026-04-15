@@ -544,6 +544,7 @@
     <div id="interviewContainer" class="interview-container">
         <!-- Role Selection Screen -->
         <div id="roleSelectionScreen" class="role-selection-screen">
+            <button class="back-btn" onclick="if(window.InterviewSystem) { window.InterviewSystem.exitInterview(); } else { switchMode('home'); }" style="position: absolute; top: 20px; left: 20px; z-index: 10;">&larr; Back to Home</button>
             <div class="role-selection-header">
                 <h1>AI Mock Interview</h1>
                 <p>Enter the role you'd like to interview for</p>
@@ -667,6 +668,7 @@
     <div id="resumeAnalyzerContainer" class="resume-analyzer-container">
         <!-- Upload Screen -->
         <div id="uploadScreen" class="upload-screen">
+            <button class="back-btn" onclick="if(window.ResumeAnalyzer) { window.ResumeAnalyzer.close(); } switchMode('home');" style="position: absolute; top: 20px; left: 20px; z-index: 10;">&larr; Back to Home</button>
             <div class="upload-header">
                 <h1><i data-lucide="bar-chart-3"></i> Resume Analyzer</h1>
                 <p>Get AI-powered insights and personalized improvement suggestions</p>
