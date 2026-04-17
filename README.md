@@ -2,6 +2,8 @@
 
 A comprehensive Streamlit-based AI workspace application with multiple professional modes, enhanced with modern UI design using Figma integration.
 
+Demo: https://multi-modal-ai-interaction-system-so7t.onrender.com/
+
 ## 🚀 Features
 
 ### Core Workspace Modes
